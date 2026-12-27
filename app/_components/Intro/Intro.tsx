@@ -5,7 +5,14 @@ import { useRef } from "react";
 import { motion, revealTimeline, useMotion } from "@/app/_lib/motion";
 import styles from "./Intro.module.css";
 
-export function Intro() {
+/** Turns the words between *asterisks* into <em>. */
+function withEmphasis(text: string) {
+  return text
+    .split(/\*([^*]+)\*/)
+    .map((part, index) => (index % 2 ? <em key={index}>{part}</em> : part));
+}
+
+export function Intro({ title }: { title: string }) {
   const containerRef = useRef<HTMLElement>(null);
   const kickerRef = useRef<HTMLParagraphElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -34,10 +41,7 @@ export function Intro() {
       <div className="container">
         <p ref={kickerRef} className={clsx("mono", styles.kicker)}>01 — EL ESTUDIO</p>
         <div ref={copyRef} className={styles.copy}>
-          <h2 id="intro-title">
-            Un estudio de tatuajes en Buenos Aires, con foco en{" "}
-            <em>la calidad, el oficio</em> y las ideas de cada persona.
-          </h2>
+          <h2 id="intro-title">{withEmphasis(title)}</h2>
           <p>
             Nuestro equipo acompaña cada proyecto de principio a fin para
             llevarlo a la piel con atención y criterio.

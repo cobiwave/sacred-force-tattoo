@@ -8,10 +8,11 @@ import {
 	splitWords,
 	useMotion,
 } from "@/app/_lib/motion";
-import { HeroVideo } from "../HeroVideo/HeroVideo";
+import type { HomeContent } from "@/app/_lib/home";
+import { LoopVideo } from "../LoopVideo/LoopVideo";
 import styles from "./Hero.module.css";
 
-export function Hero() {
+export function Hero({ video, poster }: HomeContent["hero"]) {
 	const containerRef = useRef<HTMLElement>(null);
 	const metaRef = useRef<HTMLDivElement>(null);
 	const overlineRef = useRef<HTMLParagraphElement>(null);
@@ -47,7 +48,9 @@ export function Hero() {
 			className={styles.hero}
 			aria-labelledby="hero-title"
 		>
-			<HeroVideo className={styles.video} />
+			{video && (
+				<LoopVideo src={video} poster={poster} className={styles.video} />
+			)}
 			<div className={styles.shade} />
 
 			<div ref={metaRef} className={clsx("mono", styles.meta)}>

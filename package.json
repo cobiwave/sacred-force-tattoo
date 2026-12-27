@@ -2,19 +2,31 @@
   "name": "sacred-force-tattoo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "payload": "payload",
+    "ci": "payload migrate && pnpm build",
+    "seed": "payload run scripts/seed.ts"
+  },
+  "engines": {
+    "node": "26.15.1"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/storage-vercel-blob": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
     "clsx": "2.1.1",
     "gsap": "^3.15.1",
     "next": "16.4.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "payload": "3.97.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^20",
