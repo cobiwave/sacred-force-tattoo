@@ -1,7 +1,8 @@
 /*
   Loads the site's original content into an empty database, with the files from
   public/assets. Run it once per environment: `pnpm seed`. See the README for
-  Preview and Production.
+  Preview and Production. If it fails halfway, run it again: it continues where
+  it stopped.
 */
 import path from "node:path";
 import config from "@payload-config";
@@ -13,6 +14,15 @@ const payload = await getPayload({ config });
 const context = () => ({ skipRevalidate: true });
 
 async function upload(file: string) {
+	const { name, ext } = path.parse(file);
+	const { docs } = await payload.find({
+		collection: "media",
+		// Payload adds "-1" if a file with that name is already in media/.
+		where: { filename: { in: [`${name}${ext}`, `${name}-1${ext}`] } },
+		limit: 1,
+	});
+	if (docs[0]) return docs[0].id;
+
 	const { id } = await payload.create({
 		collection: "media",
 		data: {},
@@ -22,9 +32,10 @@ async function upload(file: string) {
 	return id;
 }
 
-const { totalDocs } = await payload.count({ collection: "media" });
+// The home content is saved last, so it marks a finished seed.
+const home = await payload.findGlobal({ slug: "home", depth: 0 });
 
-if (totalDocs > 0) {
+if (home.hero?.video) {
 	payload.logger.info("Ya hay contenido: no se cambió nada.");
 } else {
 	const artists = [
@@ -44,6 +55,12 @@ if (totalDocs > 0) {
 
 	// One at a time: the creation order is the order on the site.
 	for (const artist of artists) {
+		const { totalDocs } = await payload.count({
+			collection: "artists",
+			where: { name: { equals: artist.name } },
+		});
+		if (totalDocs > 0) continue;
+
 		await payload.create({
 			collection: "artists",
 			data: { ...artist, photo: await upload(artist.photo) },
@@ -67,6 +84,9 @@ if (totalDocs > 0) {
 				alt: "Sacred Force Tattoo Studio",
 			},
 		},
+		// Globals validate uploads with access control on, even in the Local
+		// API, and Media is only readable by a logged-in user.
+		user: { collection: "users" },
 		context: context(),
 	});
 
