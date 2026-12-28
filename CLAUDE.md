@@ -17,7 +17,7 @@ pnpm build    # statically generates / and /trabajos/{small,medium,large}
 pnpm lint     # eslint flat config: next core-web-vitals + typescript
 pnpm payload generate:types          # after changing a field
 pnpm payload migrate:create <name>   # production migration for a schema change; commit it
-pnpm run ci   # pending migrations, then build (the Vercel build command)
+pnpm run ci   # pending migrations, seed if empty, then build (the Vercel build command)
 pnpm seed     # original content into an empty database
 ```
 

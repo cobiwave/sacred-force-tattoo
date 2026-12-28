@@ -1,8 +1,9 @@
 /*
   Loads the site's original content into an empty database, with the files from
-  public/assets. Run it once per environment: `pnpm seed`. See the README for
-  Preview and Production. If it fails halfway, run it again: it continues where
-  it stopped.
+  public/assets. `pnpm run ci` runs it on every Vercel build; once the home has
+  content it does nothing. If it fails halfway, run it again: it continues
+  where it stopped. Outside local, it needs NODE_ENV=production, or Payload
+  pushes the schema without migrations.
 */
 import path from "node:path";
 import config from "@payload-config";

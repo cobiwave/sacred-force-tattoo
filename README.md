@@ -53,16 +53,9 @@ Los videos van en `.mp4` (H.264), sin sonido y lo más livianos posible.
 
 ## Publicar
 
-El comando de build en Vercel es `pnpm run ci`: aplica las migraciones pendientes y después compila. Si cambiás los campos, incluí su migración en el mismo PR.
+El comando de build en Vercel es `pnpm run ci`. Aplica las migraciones pendientes, carga el contenido original si la base está vacía y después compila. Si ya hay contenido, el seed no cambia nada. Si cambiás los campos, incluí su migración en el mismo PR.
 
-La primera vez, cargá el contenido original en Preview y en Production con los valores de cada entorno. `NODE_ENV=production` es obligatorio: sin eso, Payload modifica el esquema por fuera de las migraciones.
-
-```bash
-export NODE_ENV=production DATABASE_URL="…" BLOB_READ_WRITE_TOKEN="…"
-pnpm payload migrate && pnpm seed
-```
-
-Hacelo en una terminal aparte y cerrala al terminar. Después volvé a desplegar para que la home tome el contenido.
+Un entorno nuevo solo necesita sus tres variables en Vercel. Después del primer deploy, creá enseguida tu usuario en `/admin`: mientras no haya ninguno, cualquiera puede registrarse.
 
 ## Estructura
 

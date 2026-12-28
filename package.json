@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "payload": "payload",
-    "ci": "payload migrate && pnpm build",
+    "ci": "payload migrate && NODE_ENV=production pnpm seed && pnpm build",
     "seed": "payload run scripts/seed.ts"
   },
   "engines": {
