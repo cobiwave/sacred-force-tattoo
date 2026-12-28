@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import Image from "next/image";
 import { useRef } from "react";
+import type { Artist } from "@/app/_lib/artists";
 import {
 	childrenOf,
 	motion,
@@ -12,22 +13,7 @@ import {
 import { SectionHeading } from "../SectionHeading/SectionHeading";
 import styles from "./Team.module.css";
 
-const artists = [
-	{
-		name: "Caro Gutiz",
-		role: "TATUADORA",
-		image: "/assets/team/caro.webp",
-		instagram: "https://www.instagram.com/caro.gutiz/",
-	},
-	{
-		name: "David Arana",
-		role: "TATUADOR · MANAGER",
-		image: "/assets/team/david-arana.webp",
-		instagram: "https://www.instagram.com/david__arana/",
-	},
-];
-
-export function Team() {
+export function Team({ artists }: { artists: Artist[] }) {
 	const containerRef = useRef<HTMLElement>(null);
 	const headingRef = useRef<HTMLDivElement>(null);
 	const listRef = useRef<HTMLDivElement>(null);
@@ -67,7 +53,7 @@ export function Team() {
 
 				<div ref={listRef} className={clsx("subgrid", styles.grid)}>
 					{artists.map((artist) => (
-						<article className={styles.artist} key={artist.name}>
+						<article className={styles.artist} key={artist.id}>
 							<div className={styles.portrait}>
 								<Image
 									src={artist.image}

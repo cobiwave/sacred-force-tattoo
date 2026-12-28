@@ -8,20 +8,22 @@ import {
 	revealTimeline,
 	useMotion,
 } from "@/app/_lib/motion";
+import type { AtmosphereMedia } from "@/app/_lib/home";
+import { LoopVideo } from "../LoopVideo/LoopVideo";
 import styles from "./Atmosphere.module.css";
 
-export function Atmosphere() {
+export function Atmosphere({ media }: { media?: AtmosphereMedia }) {
 	const containerRef = useRef<HTMLElement>(null);
-	const imageRef = useRef<HTMLElement>(null);
+	const mediaRef = useRef<HTMLElement>(null);
 	const copyRef = useRef<HTMLDivElement>(null);
 
 	useMotion(containerRef, {
 		full: () => {
 			revealTimeline(containerRef.current)
-				// Image wipes up from the bottom edge while settling from a slight zoom.
-				.from(imageRef.current, { clipPath: "inset(100% 0% 0% 0%)" })
+				// Media wipes up from the bottom edge while settling from a slight zoom.
+				.from(mediaRef.current, { clipPath: "inset(100% 0% 0% 0%)" })
 				.from(
-					imageRef.current?.querySelector("img") ?? null,
+					mediaRef.current?.querySelector("img, video") ?? null,
 					{ scale: 1.2 },
 					"<",
 				)
@@ -41,13 +43,13 @@ export function Atmosphere() {
 			aria-label="El estudio"
 		>
 			<div className="container">
-				<figure ref={imageRef} className={styles.image}>
-					<Image
-						src="/assets/atmosphere/studio.jpg"
-						alt="Sacred Force Tattoo Studio"
-						width={1200}
-						height={800}
-					/>
+				<figure ref={mediaRef} className={styles.media}>
+					{media?.type === "video" && (
+						<LoopVideo src={media.src} poster={media.poster} alt={media.alt} />
+					)}
+					{media?.type === "image" && (
+						<Image src={media.src} alt={media.alt} width={1200} height={800} />
+					)}
 					<figcaption className="mono">SACRED FORCE TATTOO STUDIO</figcaption>
 				</figure>
 				<div ref={copyRef} className={styles.copy}>

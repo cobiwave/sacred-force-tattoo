@@ -2,12 +2,13 @@
 	padding-block: var(--space-section);
 }
 .grid {
+	row-gap: 7rem;
 	align-items: start;
 }
 .artist {
 	grid-column: span 5;
 }
-.artist:nth-child(2) {
+.artist:nth-child(even) {
 	grid-column: 8 / span 5;
 	margin-top: 13rem;
 }
@@ -54,7 +55,7 @@
 	.artist {
 		grid-column: span 4;
 	}
-	.artist:nth-child(2) {
+	.artist:nth-child(even) {
 		grid-column: 5 / span 4;
 	}
 }
@@ -63,7 +64,7 @@
 	.artist {
 		grid-column: span 2;
 	}
-	.artist:nth-child(2) {
+	.artist:nth-child(even) {
 		grid-column: 3 / span 2;
 		margin-top: 7rem;
 	}
@@ -80,7 +81,7 @@
 		row-gap: 4.5rem;
 	}
 	.artist,
-	.artist:nth-child(2) {
+	.artist:nth-child(even) {
 		grid-column: 1 / -1;
 		margin-top: 0;
 	}
