@@ -7,6 +7,7 @@ import { Artists } from "./collections/Artists";
 import { Media } from "./collections/Media";
 import { Users } from "./collections/Users";
 import { Home } from "./globals/Home";
+import { uniqueClientUploads } from "./plugins/unique-client-uploads";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -35,5 +36,6 @@ export default buildConfig({
 				media: { disablePayloadAccessControl: true },
 			},
 		}),
+		uniqueClientUploads,
 	],
 });
